@@ -1,0 +1,20 @@
+use('Aula12')
+
+db.materiais.aggregate ([
+    {
+        $addFields: {
+            DataISO: {
+                $dateFromString: { dateString: "$Data", format: "%d/%m/%Y"}
+            }
+    }
+    },
+    {
+        $match: {
+          DataISO: {
+            $gte: ISODate('2023-01-01T00:00:00Z'),
+            $lte: ISODate("2023-12-31T23:59:59Z")
+          }
+        }
+    }
+    
+]).projection({_id: 0});
